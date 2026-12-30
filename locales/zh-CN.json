@@ -1,0 +1,15 @@
+{
+  "plugin.name": "自选行情",
+  "plugin.description": "在 Winc 右侧独立面板查看基金、股票与指数行情。",
+  "setting.watchlist": "自选代码",
+  "setting.watchlist.desc": "每行一个代码，或用逗号分隔，例如 sh600519 / sz000001 / sh000001 / fund:000001",
+  "setting.refreshSeconds": "刷新间隔（秒）",
+  "setting.refreshSeconds.desc": "仅 A 股交易时段轮询，最小 3 秒。",
+  "setting.relayUrl": "行情中继（HTTP 代理）",
+  "setting.relayUrl.desc": "可选，例如 http://127.0.0.1:7890",
+  "setting.showStatus": "显示状态栏摘要",
+  "setting.riseColor": "上涨颜色（#rrggbb）",
+  "setting.fallColor": "下跌颜色（#rrggbb）",
+  "page.center": "自选行情",
+  "button.open": "行情"
+}

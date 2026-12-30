@@ -1,0 +1,89 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "winc-fund-watch",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.1.6",
+  "winc": ">=0.4.0,<0.5.0",
+  "license": "MIT",
+  "categories": ["tools"],
+  "permissions": [
+    { "kind": "process", "command": "${plugin:dir}/fund-watch.exe" },
+    { "kind": "process", "command": "python3" }
+  ],
+  "main": {
+    "command": {
+      "default": "python3 ${plugin:dir}/main.py",
+      "windows": "${plugin:dir}/fund-watch.exe"
+    },
+    "files": [
+      "fund-watch.exe",
+      "provider.py",
+      "locales/en-US.json",
+      "locales/zh-CN.json"
+    ]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "watchlist",
+        "title": "%setting.watchlist%",
+        "description": "%setting.watchlist.desc%",
+        "type": "string",
+        "multiline": true,
+        "default": "sh000001,sh600519,fund:000001"
+      },
+      {
+        "key": "refreshSeconds",
+        "title": "%setting.refreshSeconds%",
+        "description": "%setting.refreshSeconds.desc%",
+        "type": "number",
+        "default": 5,
+        "min": 3,
+        "integer": true
+      },
+      {
+        "key": "relayUrl",
+        "title": "%setting.relayUrl%",
+        "description": "%setting.relayUrl.desc%",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "showStatus",
+        "title": "%setting.showStatus%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "riseColor",
+        "title": "%setting.riseColor%",
+        "type": "string",
+        "default": "#d93025",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      {
+        "key": "fallColor",
+        "title": "%setting.fallColor%",
+        "type": "string",
+        "default": "#1a9d5a",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+    ],
+    "pages": [
+      { "id": "center", "title": "%page.center%", "where": "panel" }
+    ],
+    "buttons": [
+      {
+        "command": "page:winc-fund-watch.center",
+        "where": "statusBar",
+        "title": "%button.open%"
+      }
+    ],
+    "keybindings": [
+      { "key": "ctrl+alt+l", "command": "page:winc-fund-watch.center" }
+    ]
+  }
+}

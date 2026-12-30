@@ -1,0 +1,15 @@
+{
+  "plugin.name": "Fund Watch",
+  "plugin.description": "Watch fund and stock quotes in a native Winc side panel.",
+  "setting.watchlist": "Watchlist",
+  "setting.watchlist.desc": "One code per line, or comma separated: sh600519 / sz000001 / sh000001 / fund:000001",
+  "setting.refreshSeconds": "Refresh interval (seconds)",
+  "setting.refreshSeconds.desc": "Polling runs only during A-share trading hours, minimum 3 seconds.",
+  "setting.relayUrl": "HTTP relay",
+  "setting.relayUrl.desc": "Optional HTTP proxy URL such as http://127.0.0.1:7890",
+  "setting.showStatus": "Show status bar summary",
+  "setting.riseColor": "Rise color (hex)",
+  "setting.fallColor": "Fall color (hex)",
+  "page.center": "Fund Watch",
+  "button.open": "Quotes"
+}
